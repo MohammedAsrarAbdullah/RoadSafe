@@ -21,7 +21,7 @@ app.use(cors());
 app.use(express.json({limit: "200kb"}));
 
 // The web pages and uploaded photos are served by the same server
-app.use(express.static(path.join(__dirname, "../frontend")));
+app.use(express.static(path.join(__dirname, "../public")));
 // Keep legacy photo URLs readable; all newly uploaded photos are stored in MySQL.
 app.use("/uploads/investigations", express.static(path.join(__dirname, "uploads/investigations")));
 
