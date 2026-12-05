@@ -1,8 +1,7 @@
+
 // Shared browser helpers for API requests, demo sessions, charts and form controls.
 (function initializeRoadSafeHelpers() {
-    const API_BASE = window.location.protocol.startsWith("http")
-        ? `${window.location.origin}/api`
-        : "http://localhost:5000/api";
+    const API_BASE = "/api";
 
     const nativeFetch = window.fetch.bind(window);
 
