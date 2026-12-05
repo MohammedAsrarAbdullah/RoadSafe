@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigations | RoadSafe AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/investigation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="investigation" data-title="Officer Investigation" data-subtitle="Review the data, record your visit and submit for approval">
+<main id="page" class="dashboard-content">
+    <!-- List and new investigation -->
+    <div id="listView" hidden>
+        <section class="rs-panel">
+            <h2>Start an investigation</h2>
+            <form id="createForm">
+                <div class="rs-form" id="picker"></div>
+                <div class="rs-form" id="assignWrap" hidden><label>Assign to officer<select id="officer"></select></label></div>
+                <div class="rs-actions"><button class="rs-btn" id="createBtn">Create draft</button></div>
+            </form>
+        </section>
+        <section class="rs-panel">
+            <h2 id="listTitle">My investigations</h2>
+            <div class="rs-table-wrap"><table class="rs-table">
+                <thead><tr><th>ID</th><th>Area</th><th>District</th><th>Officer</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+                <tbody id="list"></tbody>
+            </table></div>
+        </section>
+    </div>
+
+    <!-- One investigation -->
+    <div id="detailView" hidden>
+        <div class="rs-actions top-actions">
+            <a href="investigation.html" class="rs-btn rs-secondary">← All investigations</a>
+            <a id="reportLink" class="rs-btn">View report / PDF</a>
+            <button type="button" class="rs-btn rs-danger" id="deleteDetailBtn">Delete investigation</button>
+        </div>
+        <section class="rs-panel">
+            <h2 id="title"></h2>
+            <p id="meta"></p>
+            <div id="statusNote"></div>
+        </section>
+
+        <div class="rs-cards">
+            <div class="rs-card"><span>Total accidents</span><strong id="total">--</strong></div>
+            <div class="rs-card fatal"><span>Fatal</span><strong id="fatal">--</strong></div>
+            <div class="rs-card serious"><span>Serious</span><strong id="serious">--</strong></div>
+            <div class="rs-card slight"><span>Slight</span><strong id="slight">--</strong></div>
+        </div>
+        <div class="rs-grid">
+            <section class="rs-panel"><h2>Yearly trend</h2><div class="rs-chart"><canvas id="trendChart"></canvas></div><div class="rs-insight" id="trendInsight"></div></section>
+            <section class="rs-panel"><h2>Accidents by hour</h2><div class="rs-chart"><canvas id="hourChart"></canvas></div><div class="rs-insight" id="timeInsight"></div></section>
+            <section class="rs-panel"><h2>Common conditions</h2><div id="conditions"></div></section>
+            <section class="rs-panel"><h2>Risk ranking</h2><div id="ranking"></div></section>
+        </div>
+
+        <section class="rs-panel">
+            <h2>Evidence-based safety suggestions</h2>
+            <div id="profile"></div>
+            <div id="suggestions"></div>
+        </section>
+
+        <section class="rs-panel">
+            <h2>Site visit</h2>
+            <form id="reportForm">
+                <label class="rs-field">Visit date<input type="date" id="visitDate"></label>
+                <label class="rs-field">Observations<textarea id="observations" maxlength="5000"></textarea></label>
+                <label class="rs-field">Proposed actions<textarea id="actions" maxlength="5000"></textarea></label>
+                <div class="rs-actions" id="formActions">
+                    <button type="button" class="rs-btn rs-secondary" id="saveBtn">Save draft</button>
+                    <button type="button" class="rs-btn" id="submitBtn">Submit for approval</button>
+                </div>
+            </form>
+            <h3>Site photos</h3>
+            <div id="photos" class="photo-grid"></div>
+            <div class="rs-form" id="photoForm">
+                <label>Photo (JPEG, PNG or WebP)<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label>
+                <label>Caption<input type="text" id="photoCaption" maxlength="250"></label>
+                <button type="button" class="rs-btn rs-secondary" id="uploadBtn">Upload photo</button>
+            </div>
+        </section>
+
+        <section class="rs-panel" id="reviewPanel" hidden>
+            <h2>Administrative review</h2>
+            <label class="rs-field">Comments (required when returning)<textarea id="adminComments" maxlength="2000"></textarea></label>
+            <div class="rs-actions">
+                <button class="rs-btn" data-review="approved">Approve and lock</button>
+                <button class="rs-btn rs-danger" data-review="returned">Return to officer</button>
+            </div>
+        </section>
+
+        <section class="rs-panel" id="planPanel" hidden>
+            <h2>Intervention plan</h2>
+            <div id="plan"></div>
+            <form id="actionForm" class="rs-form" hidden>
+                <label>Action<input id="actionTitle" required maxlength="200"></label>
+                <label>Department<input id="actionDepartment" maxlength="100"></label>
+                <label>Priority<select id="actionPriority"><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></label>
+                <label>Target date<input type="date" id="actionDate"></label>
+                <button class="rs-btn">Add action</button>
+            </form>
+        </section>
+    </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/role-switcher.js"></script>
+<script src="js/investigation/recommendations.js"></script>
+<script src="js/investigation/investigation.js"></script>
+</body>
+</html>

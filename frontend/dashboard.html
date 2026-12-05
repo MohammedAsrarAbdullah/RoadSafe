@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDA Dashboard | RoadSafe AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="dashboard" data-title="EDA Dashboard" data-subtitle="The overall picture of the accident data">
+<main id="page" class="dashboard-content">
+    <form class="rs-panel rs-form" id="filters">
+        <label>District<select id="district"></select></label>
+        <label>Year<select id="year"></select></label>
+        <label>Weather<select id="weather_conditions"></select></label>
+        <label>Road surface<select id="road_surface_conditions"></select></label>
+        <label>Light condition<select id="light_conditions"></select></label>
+        <label>Road type<select id="road_type"></select></label>
+        <label>Urban / rural<select id="urban_or_rural_area"></select></label>
+        <label>Speed limit<select id="speed_limit"></select></label>
+        <label>Junction detail<select id="junction_detail"></select></label>
+        <label>Junction control<select id="junction_control"></select></label>
+        <label>Special site conditions<select id="special_conditions_at_site"></select></label>
+        <label>Carriageway hazards<select id="carriageway_hazards"></select></label>
+        <button type="button" class="rs-btn rs-secondary" id="reset">Clear filters</button>
+        <span class="rs-muted" id="loading" aria-live="polite"></span>
+    </form>
+
+    <div class="rs-cards">
+        <div class="rs-card"><span>Total accidents</span><strong id="total">--</strong></div>
+        <div class="rs-card fatal"><span>Fatal</span><strong id="fatal">--</strong></div>
+        <div class="rs-card serious"><span>Serious</span><strong id="serious">--</strong></div>
+        <div class="rs-card slight"><span>Slight</span><strong id="slight">--</strong></div>
+    </div>
+
+    <div class="rs-grid">
+        <section class="rs-panel"><h2>Yearly trend</h2><div class="rs-chart"><canvas id="yearlyChart"></canvas></div><div class="rs-insight" data-insight="yearly"></div></section>
+        <section class="rs-panel"><h2>Monthly pattern</h2><div class="rs-chart"><canvas id="monthlyChart"></canvas></div><div class="rs-insight" data-insight="monthly"></div></section>
+        <section class="rs-panel"><h2>Top 10 districts</h2><div class="rs-chart rs-tall"><canvas id="districtChart"></canvas></div><div class="rs-insight" data-insight="districts"></div></section>
+        <section class="rs-panel"><h2>Severity distribution</h2><div class="rs-chart rs-tall"><canvas id="severityChart"></canvas></div><div class="rs-insight" data-insight="severity"></div></section>
+    </div>
+
+    <section class="rs-panel"><h2>When accidents cluster: weekday and hour</h2><div class="rs-table-wrap"><div id="heatmap"></div></div><div class="rs-insight" data-insight="heatmap"></div></section>
+
+    <section class="rs-panel">
+        <h2>Conditions against severity (% of each group)</h2>
+        <div class="rs-form"><label>Condition<select id="condition">
+            <option value="weather_conditions">Weather</option><option value="light_conditions">Light</option>
+            <option value="road_surface_conditions">Road surface</option><option value="road_type">Road type</option>
+            <option value="urban_or_rural_area">Urban / rural</option><option value="speed_limit">Speed limit</option>
+            <option value="junction_detail">Junction detail</option><option value="junction_control">Junction control</option>
+            <option value="special_conditions_at_site">Special site condition</option><option value="carriageway_hazards">Carriageway hazard</option>
+        </select></label></div>
+        <div class="rs-chart rs-tall"><canvas id="conditionChart"></canvas></div>
+        <div class="rs-insight" id="conditionInsight"></div>
+    </section>
+
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/role-switcher.js"></script>
+<script src="js/dashboard/eda.js"></script>
+</body>
+</html>

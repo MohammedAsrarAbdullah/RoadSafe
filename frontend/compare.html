@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Comparison | RoadSafe AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/compare.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="compare" data-title="District Comparison" data-subtitle="How two selections differ">
+<main id="page" class="dashboard-content">
+    <form class="rs-panel rs-form" id="form">
+        <label>Compare<select id="mode">
+            <option value="districts">District A against district B</option>
+            <option value="years">One district in two years</option>
+        </select></label>
+        <label><span id="labelDistrictA">District A</span><select id="districtA" required></select></label>
+        <label id="wrapDistrictB">District B<select id="districtB"></select></label>
+        <label id="wrapYearFrom">From year<select id="yearFrom"></select></label>
+        <label id="wrapYearTo">To year<select id="yearTo"></select></label>
+        <label id="wrapYearA" hidden><span id="labelYearA">First year</span><select id="yearA"></select></label>
+        <label id="wrapYearB" hidden>Second year<select id="yearB"></select></label>
+        <button class="rs-btn" id="go">Compare</button>
+    </form>
+    <div id="warnings"></div>
+    <div id="results" hidden>
+        <section class="rs-panel"><h2>Summary</h2><ul id="summary" class="summary-list"></ul></section>
+        <section class="rs-panel"><h2>Differences</h2><div class="rs-table-wrap"><table class="rs-table" id="differences"></table></div></section>
+        <div class="rs-grid">
+            <section class="rs-panel"><h2>Accident counts</h2><div class="rs-chart"><canvas id="countChart"></canvas></div></section>
+            <section class="rs-panel"><h2>Severity share (%)</h2><div class="rs-chart"><canvas id="shareChart"></canvas></div></section>
+        </div>
+        <section class="rs-panel"><h2>Accidents by hour (% of each selection)</h2><div class="rs-chart"><canvas id="hourChart"></canvas></div><p id="peaks" class="rs-muted"></p></section>
+        <div class="rs-grid-3">
+            <section class="rs-panel"><h2>Weather (%)</h2><div class="rs-chart rs-tall"><canvas id="weatherChart"></canvas></div></section>
+            <section class="rs-panel"><h2>Light (%)</h2><div class="rs-chart rs-tall"><canvas id="lightChart"></canvas></div></section>
+            <section class="rs-panel"><h2>Road surface (%)</h2><div class="rs-chart rs-tall"><canvas id="roadChart"></canvas></div></section>
+        </div>
+    </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/role-switcher.js"></script>
+<script src="js/comparison/compare.js"></script>
+</body>
+</html>

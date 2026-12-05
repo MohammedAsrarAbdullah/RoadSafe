@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadSafe AI | Intelligence Dashboard</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>RoadSafe <span>AI</span></h2>
+                </div>
+            </div>
+
+
+            <div class="sidebar-label">
+                MAIN MENU
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active" data-nav="index">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="dashboard.html" class="nav-link" data-nav="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>EDA Dashboard</span>
+                </a>
+
+                <a href="hotspots.html" class="nav-link" data-nav="hotspots">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Hotspot Analysis</span>
+                </a>
+
+                <a href="compare.html" class="nav-link" data-nav="compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>District Comparison</span>
+                </a>
+
+                <a href="ranking.html" class="nav-link" data-nav="ranking">
+                    <i class="fa-solid fa-ranking-star"></i>
+                    <span>Risk Ranking</span>
+                </a>
+
+                <a href="investigation.html" class="nav-link" data-nav="investigation">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Investigations</span>
+                </a>
+
+                <a href="admin.html" class="nav-link" data-nav="admin">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin Review</span>
+                </a>
+
+            </nav>
+
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <div class="main-wrapper">
+
+
+            <!-- HEADER -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <div class="breadcrumb">
+                        <span>RoadSafe AI</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <strong>Dashboard</strong>
+                    </div>
+
+                    <div class="header-title">
+                        <h1>Road Accident Intelligence</h1>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                   
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <main class="dashboard-content">
+
+
+                <!-- OVERVIEW -->
+
+                <section id="dashboard">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Overview</h2>
+                        </div>
+
+                    </div>
+
+
+                    <!-- KPI CARDS -->
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+
+                            <div class="stat-card-top">
+                                <div class="stat-icon blue">
+                                    <i class="fa-solid fa-car-burst"></i>
+                                </div>
+
+                                <span class="stat-label">Accidents</span>
+                            </div>
+
+                            <h3 id="totalAccidents">--</h3>
+
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-card-top">
+                                <div class="stat-icon red">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+
+                                <span class="stat-label">Fatal Accidents</span>
+                            </div>
+
+                            <h3 id="fatalAccidents">--</h3>
+
+                            
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-card-top">
+                                <div class="stat-icon orange">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+
+                                <span class="stat-label">Casualties</span>
+                            </div>
+
+                            <h3 id="totalCasualties">--</h3>
+
+                            
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-card-top">
+                                <div class="stat-icon purple">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+
+                                <span class="stat-label">Hotspots</span>
+                            </div>
+
+                            <h3 id="totalHotspots">--</h3>
+
+                           
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+
+
+
+                <!-- ================= INVESTIGATIONS ================= -->
+
+                <section id="investigations" class="content-section">
+
+
+
+                    <div id="investigationContainer">
+
+                        <div class="investigation-placeholder">
+
+                            <div class="placeholder-icon">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+
+                            <h3>Investigation Workspace</h3>
+
+                            <p>
+                                Investigation records, officer assignments,
+                                submissions and administrative reviews
+                                will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </main>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="main-footer">
+
+                <div>
+                    <strong>RoadSafe AI</strong>
+                    <span>Road Accident Intelligence Platform</span>
+                </div>
+
+                <p>
+                    © 2026 RoadSafe AI
+                </p>
+
+            </footer>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/role-switcher.js"></script>
+    <script src="./js/main.js"></script>
+    <script>
+        // Overview cards
+        RS.api("/analytics/overview").then(o => {
+            document.getElementById("totalAccidents").textContent = RS.num(o.total_accidents);
+            document.getElementById("fatalAccidents").textContent = RS.num(o.fatal_accidents);
+            document.getElementById("totalCasualties").textContent = RS.num(o.total_casualties);
+        }).catch(() => {});
+        RS.api("/ranking?type=junction&priority=High&pageSize=1").then(a =>
+            RS.api("/ranking?type=road&priority=High&pageSize=1").then(b => {
+                document.getElementById("totalHotspots").textContent = RS.num(a.total + b.total);
+            })).catch(() => {});
+    </script>
+
+</body>
+
+</html>

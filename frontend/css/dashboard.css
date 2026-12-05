@@ -1,0 +1,5 @@
+.heatmap { display: grid; grid-template-columns: 42px repeat(24, minmax(20px, 1fr)); gap: 2px; min-width: 600px; font-size: 10px; color: var(--text-secondary); }
+.heatmap span { display: flex; align-items: center; justify-content: center; }
+.heatmap .cell { height: 28px; border-radius: 3px; }
+.heatmap-scale { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--text-secondary); }
+.heatmap-scale i { width: 140px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(37, 99, 235, .06), rgba(37, 99, 235, 1)); }

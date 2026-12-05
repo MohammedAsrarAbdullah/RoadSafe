@@ -1,0 +1,4 @@
+.detail-columns.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.flags { display: flex; flex-wrap: wrap; gap: 4px; }
+@media (max-width: 1000px) { .detail-columns.two { grid-template-columns: minmax(0, 1fr); } }
+.link { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }

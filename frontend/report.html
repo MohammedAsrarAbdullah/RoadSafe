@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation Report | RoadSafe AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .photos { display: flex; flex-wrap: wrap; gap: 12px; }
+        .photos figure { width: 220px; font-size: 11.5px; }
+        .photos img { width: 100%; border-radius: 8px; }
+        .prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media print { .sidebar, .top-header, .no-print { display: none !important; } .main-wrapper { margin: 0; width: 100%; } .rs-panel { box-shadow: none; break-inside: avoid; } }
+    </style>
+</head>
+<body data-page="investigation" data-title="Investigation Report" data-subtitle="Preview and download">
+<main id="page" class="dashboard-content">
+    <div class="rs-actions no-print" style="margin:0 0 14px">
+        <a class="rs-btn rs-secondary" id="back">← Back to investigation</a>
+        <button class="rs-btn" id="download" disabled>Download PDF</button>
+    </div>
+    <article id="report"></article>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/role-switcher.js"></script>
+<script src="js/reports/report_pdf.js"></script>
+</body>
+</html>
